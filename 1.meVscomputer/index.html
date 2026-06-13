@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game">
+        <h1>Bat Ball Stump Game</h1>
+        <button class="button" onclick="gamePlay('Bat')"><b>Bat</b></button>
+
+        <button class="button" onclick="gamePlay('Ball')" 
+        ><b>Ball</b></button>
+        <button class="button" onclick="gamePlay('Stump')"><b>Stump</b></button>
+        <button class="button" onclick="setReset()"><b>Reset</b></button>
+        <h4 id="user"></h4>
+        <h4 id="computer"></h4>
+        <h4 id="lw"></h4>
+        <h4 id="score"></h4>
+    </div>
+    <script>
+        function gamePlay(choosen){
+            let computer=computerchoosen();
+                printing(choosen,computer);
+        }
+
+        function computerchoosen(){
+           let num=Math.floor(Math.random()*3);
+           return num===0?'Bat':num===1?'Ball':'Stump';
+            
+        }
+
+        function printing(user,computer){
+
+            let result;
+           
+            if(user==='Bat'){
+                result=computer==='Ball'?'You won!':
+                        computer==='Bat'?`It's a tie`:'You lose!';
+            }else if(user==='Ball'){
+                result=computer==='Ball'?`it's tie`:
+                        computer==='Stump'?'You won!':'You lose!'
+            }else{
+                result=computer==='Stump'?`it's a tie`: computer==='Bat'?'You won!':'You lose!'
+                
+            }
+            let temp=score(result);
+            // alert(`You have chosen ${user}\n`+
+            //     `computer chosen ${computer}\n`+
+            //     `result: ${result}\n`+
+            //     `win: ${temp.win}\tLose: ${temp.lose}\tTie: ${temp.tie}`
+            // );
+            document.querySelector('#user').innerText=`You have chosen ${user}`;
+            document.querySelector('#computer').innerText=`computer chosen ${computer}`;
+            document.querySelector('#lw').innerText=`result: ${result}`;
+            document.querySelector('#score').innerText=`win: ${temp.win}\tLose: ${temp.lose}\tTie: ${temp.tie}`;
+            
+            
+        }
+        
+        let showscore=JSON.parse(localStorage.getItem('score')) ||
+        {
+            win:0,
+            lose:0,
+            tie:0
+        }
+        
+        function setReset(){
+            showscore={
+                win:0,
+                lose:0,
+                tie:0
+            };
+            localStorage.setItem('score',JSON.stringify(showscore));
+            // localStorage.removeItem('score');
+            // alert(`Reseted!\nwin: ${showscore.win}\tLose: ${showscore.lose}\tTie: ${showscore.tie}`)
+            document.querySelector('#user').innerText=``;
+            document.querySelector('#computer').innerText=``;
+            document.querySelector('#lw').innerText=``;
+            document.querySelector('#score').innerText=`win: ${showscore.win}\tLose: ${showscore.lose}\tTie: ${showscore.tie}`;
+        
+        }
+
+        
+
+        function score(result){
+            let temp=result==='You won!'?'win':
+            result==='You lose!'?'lose':'tie';
+            showscore[temp]++;
+            localStorage.setItem('score',JSON.stringify(showscore));
+            return showscore;
+        }
+    </script>
+    
+</body>
+</html>

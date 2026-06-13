@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Assistant,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    box-sizing: border-box;
+}
+
+/* header css */
+header{
+    background-color: rgba(255, 255, 255);
+    height: 80px;
+    padding: 20px;
+    border-bottom: 2px solid rgb(173, 168, 168);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    column-gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.myntra-icon img{
+    height: 50px;
+    width: 70px;
+    flex:1fr;
+    border:none;
+}
+
+.menu nav{
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    column-gap: clamp(8px,2vw,25px);
+    flex:3fr;
+}
+
+.menu nav a{
+    text-decoration: none;
+    color:black;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.menu nav a sup{
+    color: red;
+}
+
+.search-bar{
+    background-color: rgb(238, 237, 237);
+    padding: 4px 2px;
+    border-radius: 6px;
+    
+    display: flex;
+    align-items: center;
+    flex:1;
+    min-width: 200px;
+    max-width: 400px;
+    flex:1fr;
+}
+
+.search-bar .search-place{
+    background-color: rgb(238, 237, 237);
+    border:none;
+    border-radius: 2px;
+    margin:4px;
+    height: 25px;
+    
+    text-overflow: ellipsis;
+}
+
+.action-bar{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    flex-direction: 2fr;
+
+}
+
+.action-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: clamp(60px,70px,80px);
+    text-decoration: none;
+    color:black;
+}
+
+.action-container .count{
+    background-color: red;
+    height: 16px;
+    width: 16px;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top:-46px;
+    left:7px;
+    line-height: 40px;  
+
+}
+
+/* footer css */
+.footer-container{
+    background-color:rgb(255, 248, 253);
+    height: 300px;
+    padding: 0px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid rgb(173, 168, 168);
+    column-gap: clamp(8px,10px,10px);
+}
+
+.footer-container .footer-column{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.footer-container .footer-column h1{
+    font-size: 1em;
+    text-transform: uppercase;
+}
+
+.footer-container .footer-column a{
+    text-decoration: none;
+    color:black;
+}
+
+.copy-right{
+    background:linear-gradient(to right,rgb(205, 98, 182),orange,rgb(205, 98, 182),orange,red);
+    color:white;
+    text-align: center;
+    font-style: oblique;
+}
+
+/* main  */
+
+.items-container{
+    /* width: 80%; */
+    /* margin: 40px 10%; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 30px;
+    margin-top: 120px;
+}
+
+.item-container{
+    height: 400px;
+    width: 210px;
+    box-sizing: border-box;
+}
+
+.item-container img{
+    width: 210px;
+    height: 250px;
+
+}
+ 
+.rating{
+    font-weight: 700;
+    font-size: 12px;
+    padding-bottom: 10px;
+}
+
+.item-brand{
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1;
+    margin-top: 10px;
+    text-overflow: ellipsis;
+}
+
+.item-name{
+    font-size:12px;
+    color:rgb(107, 107, 107);
+    padding-bottom: 5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pricing{
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    padding-bottom: 7px;
+}
+
+.currnt{
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.original{
+    font-size: 10px;
+    text-decoration: line-through;
+    color:rgb(107, 107, 107);
+}
+.off{
+    color:orange;
+    font-size: 10px;
+}
+.add-to-bag{
+    background-color: rgb(159, 251, 159);
+    border: none;
+    width:100%;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition:all 0.2s ease;
+}
+.active{
+    background-color: rgb(255, 9, 9);
+    border:2px solid black;
+    transform: scale(0.8);
+}

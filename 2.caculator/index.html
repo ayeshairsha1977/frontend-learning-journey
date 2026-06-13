@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="button-container">
+            <button class="button" onclick="current='';document.querySelector('#display').value=current;"><b>C</b></button>
+
+            <button class="button" onclick="current+=1;document.querySelector('#display').value=current;"><b>1</b></button>
+
+            <button class="button" onclick="current+=2;document.querySelector('#display').value=current;"><b>2</b></button>
+
+            <button class="button" onclick="current+='+';document.querySelector('#display').value=current;"><b>+</b></button>
+
+            <button class="button" onclick="current+=3;document.querySelector('#display').value=current;"><b>3</b></button>
+
+            <button class="button" onclick="current+=4;document.querySelector('#display').value=current;"><b>4</b></button>
+
+            <button class="button" onclick="current+='-';document.querySelector('#display').value=current;"><b>-</b></button>
+
+            <button class="button" onclick="current+=5;document.querySelector('#display').value=current;"><b>5</b></button>
+
+            <button class="button" onclick="current+=6;document.querySelector('#display').value=current;"><b>6</b></button>
+
+            <button class="button" onclick="current+='*';document.querySelector('#display').value=current;"><b>*</b></button>
+
+            <button class="button" onclick="current+=7;document.querySelector('#display').value=current;"><b>7</b></button>
+
+            <button class="button" onclick="current+=8;document.querySelector('#display').value=current;"><b>8</b></button>
+
+            <button class="button" onclick="current+='/';document.querySelector('#display').value=current;"><b>/</b></button>
+
+            <button class="button" onclick="let result=eval(current);current=result;document.querySelector('#display').value=current;"><b>=</b></button>
+
+            <button class="button" onclick="current+=9;document.querySelector('#display').value=current;"><b>9</b></button>
+
+            <button class="button" onclick="current+=0;document.querySelector('#display').value=current;"><b>0</b></button>
+            
+
+            <button class="button" onclick="current+='.';document.querySelector('#display').value=current;"><b>.</b></button>
+        </div>
+    </div>
+    <script>
+        let current='';
+        document.querySelector('#display').value=current;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+body{
+    font-family: Arial;
+}
+
+#main-heading{
+    text-align: center;
+}
+
+.heading,.display{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding-top: 10px;
+    gap: 10px;
+    /* align-items: center; */
+}
+.heading{
+    padding-top: 0px;
+}
+button{
+    height: 40px;
+    width: 100px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgb(101, 24, 24);
+    color: white;
+}
+
+.heading button{
+    background-color: rgb(44, 209, 44);
+}
+.display{
+    font-weight: bold;
+}
